@@ -261,9 +261,45 @@
 @media (max-width: 900px) {
   .exp-container {
     flex-direction: column;
-    padding: 4rem 1.5rem;
+    padding: 4rem 1rem;
   }
   .exp-sidebar {
     display: none;
+  }
+
+  .exp-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .exp-block,
+  .exp-block-header {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .exp-block-header {
+    text-align: center;
+  }
+
+  .exp-block h2 {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .exp-date-block {
+    letter-spacing: 0.08em;
+  }
+
+  .exp-tags,
+  .exp-actions {
+    justify-content: center;
+  }
+
+  .exp-body {
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 1rem;
+    overflow-wrap: anywhere;
   }
 }

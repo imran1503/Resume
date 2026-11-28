@@ -57,3 +57,27 @@
    ```bash
    git clone https://github.com/your-username/your-repo-name.git
    cd your-repo-name
+
+### Preview on a phone
+
+To view the development site on a phone connected to the same Wi-Fi network:
+
+1. Open a terminal in the `web_resume` directory and start the server so it accepts connections from other devices on your network:
+
+   **PowerShell (Windows):**
+
+   ```powershell
+   $env:HOST = "0.0.0.0"
+   npm start
+   ```
+
+   **macOS/Linux:**
+
+   ```bash
+   HOST=0.0.0.0 npm start
+   ```
+
+2. Find the computer's local IPv4 address (`ipconfig` on Windows, or `ip addr` on macOS/Linux).
+3. On your phone, open `http://<computer-ip>:3000`, replacing `<computer-ip>` with that address. For example: `http://192.168.1.25:3000`.
+
+Keep the development server running while testing. If your computer's firewall asks, allow Node.js on your private network. Both devices must be on the same network; guest Wi-Fi or network isolation can prevent the phone from reaching the computer.
