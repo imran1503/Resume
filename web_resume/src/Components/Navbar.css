@@ -152,6 +152,13 @@
 
 .menu-icon {
   display: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.nav-social-label {
+  display: none;
 }
 
 /* =========================================================
@@ -159,109 +166,116 @@
    ========================================================= */
 
 @media screen and (max-width: 960px) {
+  .navbar-container {
+    justify-content: space-between;
+    height: 78px;
+    padding: 0 1rem;
+  }
+
   .NavbarItems {
     position: relative;
-    justify-items: top;
+    justify-items: start;
   }
 
   .nav-menu {
-    display: flex;
-    flex-direction: column;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     width: 100%;
-    height: 90vh;
+    height: auto;
     position: absolute;
-    top: 80px;
-    left: -100%;
-    opacity: 1;
-    transition: all 0.5s ease;
-    margin-right: 0;
-    grid-gap: 0;
+    top: 100%;
+    left: 0;
+    margin: 0;
+    padding: 0.75rem 1rem 1rem;
+    background: var(--nav-bg);
+    border-bottom: 2px solid var(--nav-accent);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
   }
 
   .nav-menu.active {
-    position: relative;
-    background: var(--nav-bg);
-    left: 0;
-    opacity: 1;
-    transition: all 0.5s ease;
+    display: flex;
     z-index: 1;
   }
 
   .nav-item {
     height: auto;
-    width: 100%;
+    width: auto;
+    flex: 0 0 auto;
   }
 
-  .nav-links {
+  .nav-links,
+  .nav-link-pill {
     text-align: center;
-    padding: 2rem;
-    width: 100%;
-    display: table;
-    border-bottom: none; /* underline is desktop-only */
-    height: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    width: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid #444;
+    border-radius: 999px;
+    background: #202020;
+    font-size: 0.95rem;
+    white-space: nowrap;
   }
 
-  .nav-links:hover,
-  .nav-links:focus-visible {
-    background-color: var(--nav-accent);
-    color: #fff; /* white on red — sharp, MEC-flat */
-    border-radius: 0;
-    text-shadow: none;
+  .nav-link-pill[aria-current="page"] {
+    background: var(--nav-accent);
+    border-color: var(--nav-accent);
+    color: #fff;
   }
 
   .navbar-logo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: translate(25%, 50%);
+    position: static;
+    transform: none;
     margin-left: 0;
+    font-size: clamp(1rem, 5vw, 1.4rem);
   }
 
   .menu-icon {
     display: block;
-    position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(-80%, 60%);
-    font-size: 1.8rem;
+    position: static;
+    width: 48px;
+    height: 48px;
+    color: #fff;
+    font-size: 1.65rem;
+    flex: 0 0 48px;
     cursor: pointer;
   }
 
   .nav-theme-toggle {
-    width: 100%;
-    height: 100%;
-    padding: 2rem;
-    border-bottom: none;
-    display: flex;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #444;
+    border-radius: 999px;
+    background: #202020;
   }
 
-  .nav-theme-toggle:hover,
+  .nav-social-link {
+    gap: 0.45rem;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .nav-social-label {
+    display: inline;
+    font-size: 0.8rem;
+  }
+
+  .nav-social-link i {
+    font-size: 1.1rem;
+  }
+
+  .menu-icon:focus-visible,
+  .nav-menu .nav-links:focus-visible,
   .nav-theme-toggle:focus-visible {
-    background-color: var(--nav-accent);
-    color: #fff;
-    border-radius: 0;
-    text-shadow: none;
-  }
-
-  .nav-links-mobile {
-    display: block;
-    text-align: center;
-    margin: 2rem auto;
-    border-radius: 4px;
-    width: 80%;
-    text-decoration: none;
-    font-size: 1.5rem;
-    background-color: transparent;
-    color: #fff;
-    padding: 14px 20px;
-    border: 1px solid #fff;
-    transition: all 0.3s ease-out;
-    justify-items: top;
-  }
-
-  .nav-links-mobile:hover {
-    background: #fff;
-    color: var(--nav-ink);
-    transition: 250ms;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
 }
