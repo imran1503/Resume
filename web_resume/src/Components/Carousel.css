@@ -1,5 +1,5 @@
 .carousel-wrapper {
-  padding: 6rem 3rem;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1rem, 3vw, 3rem);
   background: #fafafa;
   position: relative;
   overflow: hidden;
@@ -10,8 +10,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 900px;
-  margin: 0 auto 2rem auto;
+  max-width: min(1200px, 92vw);
+  margin: 0 auto 1rem auto;
   position: relative;
   z-index: 2;
 }
@@ -47,7 +47,7 @@
 }
 
 .holo-desk {
-  max-width: 1000px;
+  max-width: min(1300px, 88vw);
   margin: 0 auto;
   position: relative;
   background: #ffffff;
@@ -56,7 +56,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4rem 2rem;
+  padding: 1.5rem clamp(1rem, 2vw, 2rem);
   overflow: hidden;
 }
 
@@ -72,8 +72,8 @@
 
 .holo-card-wrapper {
   position: relative;
-  width: 100%;
-  max-width: 900px;
+  width: min(100%, 92vh, 1280px);
+  max-width: none;
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -88,13 +88,18 @@
 .holo-image-container {
   position: relative;
   width: 100%;
+  height: min(58vh, 680px);
   background: #e5e7eb;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .holo-image-container img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
 
@@ -275,6 +280,19 @@
 
   .holo-desk {
     padding: 2rem 1rem;
+  }
+
+  .holo-card-wrapper {
+    width: 100%;
+  }
+
+  .holo-image-container {
+    height: auto;
+  }
+
+  .holo-image-container img {
+    height: auto;
+    object-fit: initial;
   }
 
   .carousel-info {
