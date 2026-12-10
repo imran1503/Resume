@@ -11,7 +11,7 @@ function aboutMe() {
         <div></div>
         <img
           className="profileImage"
-          src="/Resume/images/IL-Profile.png"
+          src="/images/IL-Profile.png"
           alt="Profile Photo"
         />
 

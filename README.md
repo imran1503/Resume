@@ -52,11 +52,29 @@
 
 ### Installation
 
-1. **Clone the repository**
+1. **Open the React app folder**
 
    ```bash
-   git clone https://github.com/your-username/your-repo-name.git
-   cd your-repo-name
+   cd web_resume
+   npm install
+   npm start
+   ```
+
+## Deploy to HostPapa cPanel
+
+Run this from the `web_resume` directory to create the production build and upload archive:
+
+```bash
+npm run deploy
+```
+
+The command writes the optimized site to `web_resume/build/` and creates `web_resume/cpanel-upload.zip`. The archive contains the build files at its top level, so `index.html` will be directly in the website folder after extraction.
+
+In HostPapa, open **My cPanel** > **File Manager**, navigate to the document root configured for `imran.latif.ca` (usually `public_html` for a primary domain), upload `cpanel-upload.zip`, and extract it into that document root. Do not extract it into a nested `build` folder. For FTP, upload the contents of `build/` directly instead. Do not upload the React source folder or `node_modules/`.
+
+HostPapa guides: [Upload files to cPanel](https://www.hostpapa.com/knowledgebase/how-to-upload-files-to-cpanel-for-your-website/) and [Upload files with FTP](https://www.hostpapa.com/knowledgebase/upload-files-ftp/).
+
+The build only creates static files; the SSL certificate is managed separately in HostPapa/cPanel. Once the domain points to the hosting account and the certificate is active, visit the site over `https://imran.latif.ca`.
 
 ### Preview on a phone
 

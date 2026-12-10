@@ -1,70 +1,42 @@
-# Getting Started with Create React App
+# Imran Latif Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a React single-page portfolio built with Create React App and hosted as static files. The production site is configured for the domain root at `https://imran.latif.ca`.
 
-## Available Scripts
+## Local development
 
-In the project directory, you can run:
+From this `web_resume` directory:
 
-### `npm start`
+```bash
+npm install
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The development site opens at `http://localhost:3000`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Prepare a HostPapa cPanel upload
 
-### `npm test`
+Run this from the `web_resume` directory whenever you want to publish an update:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm run deploy
+```
 
-### `npm run build`
+This command builds the optimized site into `build/` and creates `cpanel-upload.zip` in this directory. The ZIP contains the contents of `build/` at its top level, including `index.html`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Upload with cPanel File Manager
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Sign in to HostPapa and open **My cPanel**.
+2. Open **File Manager** and go to the document root for `imran.latif.ca`. For a primary domain this is commonly `public_html`; use the domain's configured document root if it differs.
+3. Upload `cpanel-upload.zip` there.
+4. Select the ZIP and choose **Extract**. Extract it into the document root itself. After extraction, `index.html` should be directly in that folder, not one level down in a `build` folder.
+5. Open the site over `https://imran.latif.ca` and confirm it loads.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+HostPapa's File Manager upload instructions require folders to be compressed before upload. For FTP, you can instead upload the *contents* of `build/` directly into the same document root. Do not upload `node_modules/` or the source files.
 
-### `npm run eject`
+HostPapa guides: [Upload files to cPanel](https://www.hostpapa.com/knowledgebase/how-to-upload-files-to-cpanel-for-your-website/) and [Upload files with FTP](https://www.hostpapa.com/knowledgebase/upload-files-ftp/).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## HTTPS certificate
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The React build produces static website files; it does not issue or install an SSL certificate. Configure the domain's certificate and HTTPS settings in HostPapa/cPanel. Once the domain points to this hosting account and the certificate is active, serve the uploaded site at `https://imran.latif.ca`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This app uses `HashRouter`, so its client-side routes work on static Apache hosting without additional rewrite rules.

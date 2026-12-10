@@ -10,6 +10,7 @@
 
 # production
 /build
+/cpanel-upload.zip
 
 # misc
 .DS_Store
