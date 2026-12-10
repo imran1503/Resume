@@ -62,19 +62,26 @@
 
 ## Deploy to HostPapa cPanel
 
-Run this from the `web_resume` directory to create the production build and upload archive:
+### One-time API setup
+
+1. In cPanel, open **Security → Manage API Tokens**, create a token, and copy its value when it is displayed.
+2. Add the token to the ignored local file `web_resume/.env` as `ImranPortfolioUploader=YOUR_TOKEN_VALUE`. Keep it private; do not use a `REACT_APP_*` name or commit it.
+
+### Publish an update
+
+After committing and pushing your changes to `main`, open a terminal in `web_resume` and run:
 
 ```bash
 npm run deploy
 ```
 
-The command writes the optimized site to `web_resume/build/` and creates `web_resume/cpanel-upload.zip`. The archive contains the build files at its top level, so `index.html` will be directly in the website folder after extraction.
+This runs the production build, stamps the generated manifest with the current commit count and short hash, creates `cpanel-upload.zip` as a fallback, and uploads the build files through cPanel's HTTPS API to the `imran.latif.ca` document root. You do not need to run `npm run build` separately. The deploy command overwrites matching remote files; it does not change DNS or configure SSL.
 
-In HostPapa, open **My cPanel** > **File Manager**, navigate to the document root configured for `imran.latif.ca` (usually `public_html` for a primary domain), upload `cpanel-upload.zip`, and extract it into that document root. Do not extract it into a nested `build` folder. For FTP, upload the contents of `build/` directly instead. Do not upload the React source folder or `node_modules/`.
+To verify an upload, open **File Manager → Home → `imran.latif.ca`**, click **Reload**, and view `manifest.json`. It should contain `commit_count` and `git_commit` values for the deployed commit. If the API upload fails, the ZIP is available at `web_resume/cpanel-upload.zip` for manual upload and extraction into that same document root.
 
 HostPapa guides: [Upload files to cPanel](https://www.hostpapa.com/knowledgebase/how-to-upload-files-to-cpanel-for-your-website/) and [Upload files with FTP](https://www.hostpapa.com/knowledgebase/upload-files-ftp/).
 
-The build only creates static files; the SSL certificate is managed separately in HostPapa/cPanel. Once the domain points to the hosting account and the certificate is active, visit the site over `https://imran.latif.ca`.
+The build creates static files; HostPapa manages the SSL certificate separately. Once the subdomain points to the hosting account and the certificate is active, visit `https://imran.latif.ca`.
 
 ### Preview on a phone
 

@@ -15,13 +15,22 @@ The development site opens at `http://localhost:3000`.
 
 ## Prepare a HostPapa cPanel upload
 
-Run this from the `web_resume` directory whenever you want to publish an update:
+### One-time API setup
+
+1. In cPanel, open **Security → Manage API Tokens** and create a token. Copy the token value when cPanel displays it; the token list later shows the token name, not its secret value.
+2. In the local `web_resume/.env` file, add `ImranPortfolioUploader=YOUR_TOKEN_VALUE`. Keep the value private. `.env` is ignored by Git, and the deploy script reads this key locally.
+
+### Publish an update
+
+After committing and pushing your changes to `main`, run this from the `web_resume` directory:
 
 ```bash
 npm run deploy
 ```
 
-This command builds the optimized site into `build/` and creates `cpanel-upload.zip` in this directory. The ZIP contains the contents of `build/` at its top level, including `index.html`.
+This command builds the optimized site into `build/`, adds the current Git commit count and short hash to the generated `manifest.json`, creates `cpanel-upload.zip` as a manual fallback, then uploads the files in `build/` to the `imran.latif.ca` document root through cPanel's HTTPS API. The ZIP and upload contain the stamped manifest.
+
+The uploader uses the existing remote folders in the document root and overwrites matching files. It does not delete old files, change DNS, or configure SSL. Keep the token out of React variables such as `REACT_APP_*` and out of Git.
 
 ### Upload with cPanel File Manager
 
