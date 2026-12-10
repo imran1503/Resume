@@ -61,6 +61,9 @@ async function uploadFile(file, token) {
   const contents = await fs.readFile(file.absolutePath);
 
   form.append("dir", remoteDirectory);
+  // The first manual deployment already created these files. cPanel's UAPI
+  // defaults to rejecting existing filenames unless overwrite=1 is supplied.
+  form.append("overwrite", "1");
   form.append(
     "file-1",
     new Blob([contents]),
@@ -85,8 +88,19 @@ async function uploadFile(file, token) {
     throw new Error(`cPanel returned non-JSON output for ${file.relativePath}`);
   }
 
-  if (!response.ok || result.status !== 1) {
-    const detail = result.errors?.join("; ") || `HTTP ${response.status}`;
+  // UAPI wraps function status and errors under `result`; keep support for
+  // top-level fields too in case the server returns a legacy response shape.
+  const apiResult = result.result || result;
+  const uploadResults = apiResult.data?.uploads || [];
+  const failedUploads = uploadResults
+    .filter((upload) => upload.status !== 1)
+    .map((upload) => `${upload.file}: ${upload.reason || "upload failed"}`);
+
+  if (!response.ok || apiResult.status !== 1 || failedUploads.length > 0) {
+    const errors = apiResult.errors || result.errors || [];
+    const detail =
+      [...errors, ...failedUploads].filter(Boolean).join("; ") ||
+      `HTTP ${response.status}`;
     throw new Error(`Upload failed for ${file.relativePath}: ${detail}`);
   }
 }
